@@ -1,0 +1,12 @@
+.DS_Store
+*.app
+*.dmg
+*.zip
+build/
+dist/
+.swiftpm/
+*.swp
+*~
+.idea/
+.vscode/
+SHA256SUMS.local.txt

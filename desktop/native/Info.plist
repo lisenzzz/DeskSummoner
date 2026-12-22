@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>召唤师 · DeskSummoner</string>
+	<key>CFBundleExecutable</key>
+	<string>DeskSummoner</string>
+	<key>CFBundleIdentifier</key>
+	<string>dev.summonping.desktop</string>
+	<key>CFBundleName</key>
+	<string>DeskSummoner</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleVersion</key>
+	<string>18</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>13.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>CFBundleIconFile</key>
+	<string>DeskSummoner</string>
+	<key>NSAccessibilityUsageDescription</key>
+	<string>DeskSummoner 需要辅助功能权限，用来读取 Dock 位置、核对窗口，并执行你明确选择的窗口操作。</string>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>DeskSummoner 仅在你开启窗口预览时读取所选窗口的缩略图，图像留在内存中，不会写入文件。</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>非官方项目。第三方音效、配音与标志权利归原权利人，详见 THIRD_PARTY_NOTICES.md。</string>
+</dict>
+</plist>

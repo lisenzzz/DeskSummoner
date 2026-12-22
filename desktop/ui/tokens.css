@@ -1,0 +1,106 @@
+/* SummonPing 简化版 · design tokens (source of truth; handoff/tokens.json is generated from this file)
+ * Appearance follows the system: [data-appearance="dark"|"light"] on a container (default dark).
+ * Overlay surfaces are translucent and blurred so they sit on any wallpaper; type identity comes from
+ * the eight summon colours, glyphs and card marks, never from heavy ornament on everyday panels. */
+:root, [data-appearance="dark"] {
+  --font-ui: -apple-system, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  --font-display: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", serif;
+  --font-num: -apple-system, "SF Pro Rounded", "SF Pro Text", "PingFang SC", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* type scale (pt at 1×) */
+  --fs-11: 11px; --fs-12: 12px; --fs-13: 13px; --fs-14: 14px; --fs-15: 15px; --fs-17: 17px; --fs-20: 20px; --fs-24: 24px;
+  /* spacing (4-pt grid) */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px;
+  --r-chip: 10px; --r-panel: 16px; --r-window: 12px; --r-pill: 999px; --r-card: 7px;
+
+  /* overlay material (night glass) */
+  --ov-bg: rgba(26, 26, 32, 0.80);
+  --ov-bg-strong: rgba(30, 30, 37, 0.92);
+  --ov-blur: blur(28px) saturate(1.6);
+  --ov-hair: rgba(255, 255, 255, 0.13);
+  --ov-edge: rgba(0, 0, 0, 0.55);
+  --ov-shadow: 0 0 0 0.5px var(--ov-edge), inset 0 0 0 0.5px var(--ov-hair), 0 18px 48px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.25);
+  --fill-1: rgba(255, 255, 255, 0.055);
+  --fill-2: rgba(255, 255, 255, 0.09);
+  --fill-3: rgba(255, 255, 255, 0.14);
+  --line: rgba(255, 255, 255, 0.10);
+  --line-strong: rgba(255, 255, 255, 0.20);
+
+  --ink: #F3F2F6;
+  --ink-2: #BEBCC8;
+  --ink-3: #908E9C;
+  --ink-inverse: #16151A;
+
+  --focus: #7DB3FF;
+  --ok: #4FC98E;   --ok-bg: rgba(79, 201, 142, 0.14);
+  --warn: #F3B24B; --warn-bg: rgba(243, 178, 75, 0.14);
+  --err: #FF7468;  --err-bg: rgba(255, 116, 104, 0.14);
+  --info: #8FB8FF; --info-bg: rgba(143, 184, 255, 0.14);
+
+  /* window chrome (management / settings) */
+  --win-bg: #1E1E23;
+  --win-side: rgba(40, 40, 48, 0.86);
+  --win-head: #26262C;
+  --win-row: #24242A;
+  --win-row-alt: #27272E;
+  --win-field: #2E2E36;
+
+  /* the eight summon identities — base / ink-on-base / edge / tint */
+  --t-normal: #D8B24C;   --t-normal-ink: #2A1F05;  --t-normal-edge: #F0D58A;  --t-normal-tint: rgba(216, 178, 76, 0.16);
+  --t-tribute: #DA7A34;  --t-tribute-ink: #2B1203; --t-tribute-edge: #F4AE78; --t-tribute-tint: rgba(218, 122, 52, 0.16);
+  --t-fusion: #9564CC;   --t-fusion-ink: #FFFFFF;  --t-fusion-edge: #C9A8F2;  --t-fusion-tint: rgba(149, 100, 204, 0.18);
+  --t-synchro: #ECEEF3;  --t-synchro-ink: #1D2230; --t-synchro-edge: #9EA7BA; --t-synchro-tint: rgba(236, 238, 243, 0.14);
+  --t-xyz: #1B1B21;      --t-xyz-ink: #F1DFA6;     --t-xyz-edge: #CDA85A;     --t-xyz-tint: rgba(205, 168, 90, 0.14);
+  --t-ritual: #4F86DA;   --t-ritual-ink: #FFFFFF;  --t-ritual-edge: #A9C6F5;  --t-ritual-tint: rgba(79, 134, 218, 0.18);
+  --t-link: #2B6CC6;     --t-link-ink: #FFFFFF;    --t-link-edge: #8FC2FF;    --t-link-tint: rgba(43, 108, 198, 0.20);
+  --t-revive: #1E9D7E;   --t-revive-ink: #FFFFFF;  --t-revive-edge: #8FE3C9;  --t-revive-tint: rgba(30, 157, 126, 0.18);
+  --link-arrow: #FF4B3E;
+  --tuner: #5FD38B;
+  --star: #F5C94E;
+
+  /* selection motion (actual values used by ui/motion.js; slow-motion in the viewer multiplies them) */
+  --m-hover: 120ms;      /* lift 2pt, scale 1.03 */
+  --m-press: 80ms;       /* scale .94 */
+  --m-fly: 320ms;        /* click → tray, short arc */
+  --m-land: 180ms;       /* land settle 1.08 → 1 */
+  --m-drop: 260ms;       /* drag release → slot */
+  --m-return: 220ms;     /* invalid drop → back to source */
+  --m-remove: 200ms;     /* remove / collapse */
+  --m-gap: 180ms;        /* neighbours make room */
+  --m-submit: 360ms;     /* tray → performance slot (+40ms stagger) */
+  --m-reduced: 140ms;    /* reduced motion: cross-fade only */
+  --ease-out: cubic-bezier(.2, .8, .2, 1); --ease-in: cubic-bezier(.4, 0, 1, 1); --ease-fly: cubic-bezier(.3, 0, .2, 1); --ease-back: cubic-bezier(.3, 1.35, .6, 1);
+}
+[data-appearance="light"] {
+  --ov-bg: rgba(248, 248, 251, 0.82);
+  --ov-bg-strong: rgba(250, 250, 252, 0.94);
+  --ov-hair: rgba(255, 255, 255, 0.7);
+  --ov-edge: rgba(0, 0, 0, 0.16);
+  --ov-shadow: 0 0 0 0.5px var(--ov-edge), inset 0 0 0 0.5px var(--ov-hair), 0 18px 48px rgba(20, 20, 40, 0.20), 0 2px 8px rgba(20, 20, 40, 0.10);
+  --fill-1: rgba(0, 0, 0, 0.035);
+  --fill-2: rgba(0, 0, 0, 0.06);
+  --fill-3: rgba(0, 0, 0, 0.10);
+  --line: rgba(0, 0, 0, 0.09);
+  --line-strong: rgba(0, 0, 0, 0.18);
+  --ink: #1B1A21;
+  --ink-2: #4E4C58;
+  --ink-3: #6E6C79;
+  --ink-inverse: #FFFFFF;
+  --focus: #0A63D6;
+  --ok: #1B8A55;   --ok-bg: rgba(27, 138, 85, 0.10);
+  --warn: #A86300; --warn-bg: rgba(200, 120, 0, 0.11);
+  --err: #C8352A;  --err-bg: rgba(200, 53, 42, 0.09);
+  --info: #1F5FC4; --info-bg: rgba(31, 95, 196, 0.09);
+  --win-bg: #F6F6F8;
+  --win-side: rgba(236, 236, 240, 0.9);
+  --win-head: #FBFBFC;
+  --win-row: #FFFFFF;
+  --win-row-alt: #F9F9FB;
+  --win-field: #FFFFFF;
+  --t-synchro: #F4F5F8; --t-synchro-edge: #8C95A8; --t-synchro-tint: rgba(140, 149, 168, 0.13);
+  --t-xyz-tint: rgba(27, 27, 33, 0.08);
+  --t-normal-tint: rgba(196, 150, 30, 0.13);
+  --tuner: #1F9A53;
+  --star: #C28A00;
+}

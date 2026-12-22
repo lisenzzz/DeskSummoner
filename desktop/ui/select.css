@@ -1,0 +1,59 @@
+/* SummonPing · desktop selection UI: card-mark fan, tiny hint pill, flying icon copies.
+ * Only two kinds of chrome ever appear: the 8 card marks (until a mode is picked) and one small pill. */
+.spk { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; font-family: var(--font-ui); }
+.spk-card {
+  position: absolute; left: 0; top: 0; width: 46px; height: 64px; margin: -32px 0 0 -23px; box-sizing: border-box;
+  pointer-events: auto; cursor: default; border-radius: 7px; padding: 0; border: 0; outline: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  color: var(--ti, #fff); background: linear-gradient(170deg, color-mix(in srgb, var(--tb) 92%, #fff 8%), color-mix(in srgb, var(--tb) 78%, #000 22%));
+  box-shadow: 0 0 0 1px var(--te), inset 0 0 0 1px rgba(255,255,255,.18), 0 8px 18px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.35);
+  will-change: transform, opacity; transform-origin: 50% 50%;
+  font-size: 11.5px; font-weight: 600; letter-spacing: .04em;
+}
+.spk-card svg { width: 21px; height: 21px; }
+.spk-card .nm { line-height: 1; }
+.spk-card .k { position: absolute; top: 3px; left: 5px; font: 600 8.5px/1 var(--font-num); opacity: .55; }
+.spk-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.45) 50%, transparent 65%); background-size: 260% 100%; background-position: 120% 0; opacity: 0; transition: opacity 120ms; }
+.spk-card.hot::after { opacity: 1; animation: spk-sheen 520ms ease-out 1; }
+@keyframes spk-sheen { from { background-position: 120% 0; } to { background-position: -40% 0; } }
+.spk-card.hot { box-shadow: 0 0 0 1.5px var(--te), 0 0 16px color-mix(in srgb, var(--te) 70%, transparent), 0 10px 22px rgba(0,0,0,.4); }
+.spk-card[data-t=synchro] { --tb: var(--t-synchro); --ti: var(--t-synchro-ink); --te: var(--t-synchro-edge); }
+.spk-card[data-t=normal] { --tb: var(--t-normal); --ti: var(--t-normal-ink); --te: var(--t-normal-edge); }
+.spk-card[data-t=tribute] { --tb: var(--t-tribute); --ti: var(--t-tribute-ink); --te: var(--t-tribute-edge); }
+.spk-card[data-t=fusion] { --tb: var(--t-fusion); --ti: var(--t-fusion-ink); --te: var(--t-fusion-edge); }
+.spk-card[data-t=xyz] { --tb: var(--t-xyz); --ti: var(--t-xyz-ink); --te: var(--t-xyz-edge); }
+.spk-card[data-t=ritual] { --tb: var(--t-ritual); --ti: var(--t-ritual-ink); --te: var(--t-ritual-edge); }
+.spk-card[data-t=link] { --tb: var(--t-link); --ti: var(--t-link-ink); --te: var(--t-link-edge); }
+.spk-card[data-t=revive] { --tb: var(--t-revive); --ti: var(--t-revive-ink); --te: var(--t-revive-edge); }
+
+/* hint pill: type mark · count · launch. Hidden launch at 0. */
+.sph {
+  position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 7px; height: 26px; padding: 0 4px 0 6px; box-sizing: border-box;
+  border-radius: 13px; white-space: nowrap; font: 600 12px/1 var(--font-ui); color: #F3F2F6;
+  background: rgba(22, 22, 28, .78); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow: 0 0 0 .5px rgba(0,0,0,.5), inset 0 0 0 .5px rgba(255,255,255,.16), 0 6px 18px rgba(0,0,0,.30);
+  will-change: transform, opacity; pointer-events: auto;
+}
+.sph .mk { width: 18px; height: 18px; border-radius: 5px; display: grid; place-items: center; background: var(--tb); color: var(--ti); box-shadow: 0 0 0 1px var(--te); flex: none; }
+.sph .mk svg { width: 13px; height: 13px; }
+.sph .tx { color: #F3F2F6; } .sph .tx em { font-style: normal; color: #A9A7B4; font-weight: 500; }
+.sph .n { font-family: var(--font-num); font-variant-numeric: tabular-nums; display: inline-block; min-width: 7px; text-align: center; }
+.sph .go { height: 20px; padding: 0 8px; border-radius: 10px; border: 0; font: 600 11.5px/20px var(--font-ui); color: var(--ti); background: var(--tb); box-shadow: 0 0 0 1px var(--te), 0 0 10px color-mix(in srgb, var(--te) 55%, transparent); cursor: default; display: inline-flex; gap: 4px; align-items: center; }
+.sph .go kbd { font: 500 10px/1 var(--font-ui); opacity: .7; }
+.sph .go[hidden] { display: none; }
+.sph .go:active { transform: scale(.94); }
+.sph.pad-r { padding-right: 9px; }
+.sph[data-t=synchro], .spk-chip[data-t=synchro] { --tb: var(--t-synchro); --ti: var(--t-synchro-ink); --te: var(--t-synchro-edge); }
+.sph[data-t=normal] { --tb: var(--t-normal); --ti: var(--t-normal-ink); --te: var(--t-normal-edge); }
+.sph[data-t=tribute] { --tb: var(--t-tribute); --ti: var(--t-tribute-ink); --te: var(--t-tribute-edge); }
+.sph[data-t=fusion] { --tb: var(--t-fusion); --ti: var(--t-fusion-ink); --te: var(--t-fusion-edge); }
+.sph[data-t=xyz] { --tb: var(--t-xyz); --ti: var(--t-xyz-ink); --te: var(--t-xyz-edge); }
+.sph[data-t=ritual] { --tb: var(--t-ritual); --ti: var(--t-ritual-ink); --te: var(--t-ritual-edge); }
+.sph[data-t=link] { --tb: var(--t-link); --ti: var(--t-link-ink); --te: var(--t-link-edge); }
+.sph[data-t=revive] { --tb: var(--t-revive); --ti: var(--t-revive-ink); --te: var(--t-revive-edge); }
+
+/* flying copies (one per selected target) */
+.m-layer { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.m-trail { position: absolute; left: 0; top: 0; pointer-events: none; }
+.m-fly { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; z-index: 2; }
+.m-fly img { width: 100%; height: 100%; display: block; filter: drop-shadow(0 6px 10px rgba(0,0,0,.35)); }

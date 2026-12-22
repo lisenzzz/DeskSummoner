@@ -1,0 +1,52 @@
+/* SummonPing · GX 融合 overlay styles (overlay is 600×620 CSS px; vortex disc Ø340 centred at 300,250) */
+.gxo{position:relative;overflow:visible;pointer-events:none;font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased}
+.gxo canvas{position:absolute;left:0;top:0;width:600px;height:620px}
+.gx-ic,.gx-spell,.gx-card,.gx-after{position:absolute;left:0;top:0;will-change:transform,opacity,filter}
+.gx-ic{width:44px;height:44px;opacity:0}
+
+/* ---- hand bar (≤620 px wide; here 470) ---- */
+.gx-hand{position:absolute;left:300px;top:478px;width:470px;height:104px;transform:translate(-50%,0);box-sizing:border-box;
+  display:flex;align-items:flex-end;gap:12px;padding:10px 12px 12px;border-radius:14px;
+  background:linear-gradient(180deg,rgba(26,22,36,.86),rgba(14,12,20,.9));
+  box-shadow:0 0 0 1px rgba(214,178,94,.55),0 0 0 2px rgba(0,0,0,.35),0 14px 34px rgba(0,0,0,.35);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.gx-hand-groups{display:flex;gap:14px;flex:1}
+.gx-g{display:flex;flex-direction:column;gap:5px}
+.gx-gl{font-size:10px;letter-spacing:.08em;color:#cbb67a}
+.gx-row{display:flex;gap:6px}
+.gx-mc{position:relative;width:62px;height:66px;border-radius:6px;box-sizing:border-box;padding:38px 0 0;text-align:center;
+  background:linear-gradient(180deg,#3b2c55,#251c37);box-shadow:inset 0 0 0 1px rgba(196,160,240,.55),0 0 0 1px rgba(149,99,201,.9)}
+.gx-mc b{display:block;font-size:10.5px;line-height:13px;color:#f3eefc;font-weight:600}
+.gx-mc small{display:block;font-size:9px;line-height:11px;color:#c8b8e6}
+.gx-mc.empty::before{content:"";position:absolute;left:50%;top:6px;width:30px;height:30px;transform:translateX(-50%);border-radius:8px;border:1px dashed rgba(220,200,255,.45)}
+.gx-mc-spell{background:linear-gradient(180deg,#1f5a4c,#123a32);box-shadow:inset 0 0 0 1px rgba(120,220,190,.5),0 0 0 1px #1d9a7a}
+.gx-mc-spell i,.gx-spell i{position:absolute;left:50%;top:6px;width:30px;height:30px;transform:translateX(-50%);border-radius:50%;
+  background:conic-gradient(from 20deg,#2a7fa8,#b8664a,#2a7fa8,#b8664a,#2a7fa8);box-shadow:inset 0 0 6px 2px rgba(5,10,30,.75),0 0 0 1px rgba(255,255,255,.25)}
+.gx-mc-ai{background:linear-gradient(180deg,#2c2a33,#1b1a20);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 0 0 1px rgba(214,178,94,.8)}
+.gx-mc-ai img{position:absolute;left:50%;top:5px;width:32px;height:32px;transform:translateX(-50%)}
+.gx-go{flex:none;align-self:center;height:34px;padding:0 16px;border-radius:17px;display:flex;align-items:center;font-size:13px;font-weight:700;letter-spacing:.12em;color:#1a1408;
+  background:linear-gradient(180deg,#f2d78c,#c99a3c);box-shadow:0 0 0 1px rgba(255,236,180,.6),0 2px 0 #7d5b1d}
+.gx-go.on{filter:brightness(1.25);box-shadow:0 0 0 1px #fff3cc,0 0 16px rgba(255,214,120,.9)}
+
+/* ---- spell card that opens the vortex ---- */
+.gx-spell{width:62px;height:66px;border-radius:6px;opacity:0;background:linear-gradient(180deg,#1f5a4c,#123a32);box-shadow:inset 0 0 0 1px rgba(120,220,190,.6),0 0 0 1px #1d9a7a,0 0 18px rgba(120,230,200,.6)}
+.gx-spell b{position:absolute;left:0;right:0;top:44px;text-align:center;font-size:10.5px;color:#eafff8}
+
+/* ---- fusion monster card (purple frame; generic anatomy, not the official layout) ---- */
+.gx-card{width:136px;height:198px;opacity:0;border-radius:7px;
+  background:linear-gradient(160deg,#a57ad3 0%,#7b4fae 45%,#5d3a8c 100%);
+  box-shadow:0 0 0 1.5px #e6c97a,0 0 0 3px rgba(40,20,60,.85),0 10px 30px rgba(20,8,40,.45),0 0 26px rgba(190,150,255,.55)}
+.gx-card-in{position:absolute;inset:7px;display:flex;flex-direction:column;gap:4px}
+.gx-card-name{display:flex;align-items:center;justify-content:space-between;height:18px;padding:0 5px;border-radius:2px;
+  background:linear-gradient(180deg,#efe6f7,#cdb9e2);box-shadow:inset 0 0 0 1px rgba(60,30,90,.5)}
+.gx-card-name span{font:900 11px/1 "Songti SC","Noto Serif SC","STSong",serif;letter-spacing:.06em;color:#24123a}
+.gx-card-name em{font-style:normal;font-size:8.5px;font-weight:700;color:#fff;background:#6a3f9a;border-radius:7px;padding:1px 4px}
+.gx-card-stars{height:9px;font-size:8.5px;line-height:9px;letter-spacing:1px;color:#ffd75e;text-align:right;text-shadow:0 0 2px #7a3b00}
+.gx-card-art{height:88px;border-radius:2px;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 45%,#fff6ea 0%,#f3c9a8 30%,#8d5bbd 75%,#3d2364 100%);box-shadow:inset 0 0 0 1.5px rgba(40,18,60,.75)}
+.gx-card-art img{width:60px;height:60px;filter:drop-shadow(0 2px 4px rgba(60,20,40,.45))}
+.gx-card-text{flex:1;border-radius:2px;padding:4px 5px;box-sizing:border-box;background:linear-gradient(180deg,#eadff4,#d8c8ea);box-shadow:inset 0 0 0 1px rgba(60,30,90,.45);
+  font-size:7.6px;line-height:10px;color:#2a1840;display:flex;flex-direction:column;gap:1px}
+.gx-card-text b{font-size:7.6px}
+.gx-card-light{position:absolute;inset:-2px;border-radius:8px;background:radial-gradient(circle at 50% 45%,#fff 0%,#fff 55%,rgba(235,225,255,.9) 100%)}
+.gx-after{width:136px;height:198px;border-radius:9px;opacity:0;box-shadow:0 0 0 2px rgba(214,190,255,.95),0 0 18px 2px rgba(175,130,240,.7),inset 0 0 14px rgba(200,170,255,.6)}

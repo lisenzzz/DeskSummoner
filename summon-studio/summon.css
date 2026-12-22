@@ -1,0 +1,105 @@
+/* SummonPing · 七类召唤共用样式（叠加层 600×620；与 gx-fusion.css 同一体系） */
+.spo{position:relative;overflow:visible;pointer-events:none;font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased}
+.spo canvas{position:absolute;left:0;top:0;width:600px;height:620px}
+.sp-ic,.sp-card,.sp-after,.sp-prop{position:absolute;left:0;top:0;will-change:transform,opacity,filter}
+.sp-ic{width:44px;height:44px;opacity:0}
+
+/* ---- hand bar (≤620 px) ---- */
+.sp-hand{position:absolute;top:478px;height:104px;box-sizing:border-box;border-radius:14px;transform-origin:50% 0;
+  background:linear-gradient(180deg,rgba(26,22,36,.86),rgba(14,12,20,.9));
+  box-shadow:0 0 0 1px rgba(214,178,94,.55),0 0 0 2px rgba(0,0,0,.35),0 14px 34px rgba(0,0,0,.35);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.sp-g{position:absolute;top:10px;height:84px}
+.sp-gl{position:absolute;left:0;top:0;font-size:10px;line-height:12px;letter-spacing:.08em;color:#cbb67a;white-space:nowrap}
+.sp-mc{position:absolute;top:17px;width:62px;height:66px;border-radius:6px;box-sizing:border-box;padding:38px 0 0;text-align:center;
+  background:linear-gradient(180deg,#3a3f4c,#23262f);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 0 0 1px rgba(214,178,94,.75)}
+.sp-mc b{display:block;font-size:10.5px;line-height:13px;color:#f3f1f6;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 3px}
+.sp-mc small{display:block;font-size:9px;line-height:11px;color:#c8c3d6;white-space:nowrap}
+.sp-mc img{position:absolute;left:50%;top:5px;width:32px;height:32px;transform:translateX(-50%)}
+.sp-mc.empty::before{content:"";position:absolute;left:50%;top:6px;width:30px;height:30px;transform:translateX(-50%);border-radius:8px;border:1px dashed rgba(230,230,255,.45)}
+.sp-mc.tuner{box-shadow:inset 0 0 0 1px rgba(160,255,190,.55),0 0 0 1px #4fd37f}
+.sp-mc.tuner small{color:#9ff0b8}
+.sp-mc.tribute{box-shadow:inset 0 0 0 1px rgba(255,150,120,.5),0 0 0 1px #d0643c}
+.sp-mc.tribute small{color:#ffb79c}
+.sp-mc.spell{background:linear-gradient(180deg,#1f5a4c,#123a32);box-shadow:inset 0 0 0 1px rgba(120,220,190,.5),0 0 0 1px #1d9a7a}
+.sp-mc.ritualspell{background:linear-gradient(180deg,#1f4f5a,#12323a);box-shadow:inset 0 0 0 1px rgba(120,210,230,.5),0 0 0 1px #2a8ca8}
+.sp-mc.grave{background:linear-gradient(180deg,#2b2733,#1a1820);box-shadow:inset 0 0 0 1px rgba(200,190,230,.25),0 0 0 1px rgba(150,140,180,.7)}
+.sp-mc.target{background:linear-gradient(180deg,#4a3324,#2b1d15);box-shadow:inset 0 0 0 1px rgba(255,200,150,.4),0 0 0 1px #cf7a3b}
+.sp-glyph{position:absolute;left:50%;top:6px;width:30px;height:30px;transform:translateX(-50%);border-radius:50%}
+.sp-glyph.reborn{border-radius:6px;background:radial-gradient(circle at 50% 38%,#fff 0 18%,#9fe9ff 19% 26%,transparent 27%),linear-gradient(180deg,#2c8f78,#145646);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.sp-glyph.recipe{border-radius:6px;background:repeating-linear-gradient(180deg,rgba(255,255,255,.75) 0 2px,transparent 2px 6px) 7px 8px/16px 14px no-repeat,linear-gradient(180deg,#2f7c95,#1b4b5c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.sp-go{position:absolute;right:12px;top:35px;height:34px;padding:0 16px;border-radius:17px;display:flex;align-items:center;font-size:13px;font-weight:700;letter-spacing:.12em;color:#1a1408;
+  background:linear-gradient(180deg,#f2d78c,#c99a3c);box-shadow:0 0 0 1px rgba(255,236,180,.6),0 2px 0 #7d5b1d}
+.sp-go.on{filter:brightness(1.25);box-shadow:0 0 0 1px #fff3cc,0 0 16px rgba(255,214,120,.9)}
+
+/* ---- props: scene-specific mini cards ---- */
+.sp-prop{opacity:0;transform-origin:50% 50%}
+.sp-mini{width:62px;height:84px;border-radius:6px;box-sizing:border-box;padding:6px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;color:#fff;font-weight:600}
+.sp-mini i{display:block;width:44px;height:44px;border-radius:6px}
+.sp-mini.spell{background:linear-gradient(180deg,#33a487,#176b57);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),0 0 0 1px #0f4f40,0 0 18px rgba(120,230,200,.55)}
+.sp-mini.spell i{background:radial-gradient(circle at 50% 36%,#fff 0 14%,#b9f3ff 15% 22%,transparent 23%),linear-gradient(180deg,#0e3a46,#1b6b74)}
+.sp-mini.ritualspell{background:linear-gradient(180deg,#2f8aa5,#185468);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),0 0 0 1px #0e3a48,0 0 18px rgba(120,210,240,.55)}
+.sp-mini.ritualspell i{background:repeating-linear-gradient(180deg,rgba(255,255,255,.8) 0 2px,transparent 2px 7px) 8px 9px/28px 26px no-repeat,linear-gradient(180deg,#123c48,#1e6176)}
+.sp-ghost{width:180px;height:116px;border-radius:9px;box-sizing:border-box;border:1.5px dashed rgba(200,240,255,.9);box-shadow:0 0 18px rgba(140,220,255,.6),inset 0 0 16px rgba(140,220,255,.35)}
+
+/* ---- monster cards: colour carries the summon type (generic anatomy, not the official layout) ---- */
+.sp-card{width:136px;height:198px;opacity:0;border-radius:7px;box-shadow:0 0 0 1.5px #e6c97a,0 0 0 3px rgba(20,16,30,.85),0 10px 30px rgba(10,8,20,.45)}
+.sp-card-in{position:absolute;inset:7px;display:flex;flex-direction:column;gap:4px}
+.sp-card-name{display:flex;align-items:center;justify-content:space-between;height:18px;padding:0 5px;border-radius:2px;background:linear-gradient(180deg,#f4f0e6,#d8d0bf);box-shadow:inset 0 0 0 1px rgba(40,30,20,.45)}
+.sp-card-name span{font:900 11px/1 "Songti SC","Noto Serif SC","STSong",serif;letter-spacing:.06em;color:#1d1810;white-space:nowrap}
+.sp-card-name em{font-style:normal;font-size:8.5px;font-weight:700;color:#fff;border-radius:7px;padding:1px 4px;white-space:nowrap}
+.sp-card-stars{height:9px;font-size:8.5px;line-height:9px;letter-spacing:1px;color:#ffd75e;text-align:right;text-shadow:0 0 2px #7a3b00}
+.sp-card-stars.rank{text-align:left;color:#1a1a1f;text-shadow:0 0 1px #ffd75e,0 0 2px #ffd75e}
+.sp-card-lr{height:9px;font:800 8.5px/9px -apple-system,sans-serif;color:#fff;text-align:right;letter-spacing:.08em}
+.sp-card-art{height:88px;border-radius:2px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1.5px rgba(20,14,30,.7)}
+.sp-card-art img{width:60px;height:60px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+.sp-card-text{flex:1;border-radius:2px;padding:4px 5px;box-sizing:border-box;box-shadow:inset 0 0 0 1px rgba(40,30,20,.4);font-size:7.6px;line-height:10px;color:#241c12;display:flex;flex-direction:column;gap:1px;background:linear-gradient(180deg,#f1ebdc,#ded3bd)}
+.sp-card-text b{font-size:7.6px}
+.sp-card-light{position:absolute;inset:-2px;border-radius:8px;background:radial-gradient(circle at 50% 45%,#fff 0%,#fff 55%,rgba(240,245,255,.9) 100%)}
+.sp-after{width:136px;height:198px;border-radius:9px;opacity:0}
+
+/* synchro — white */
+.sp-card-synchro{background:linear-gradient(160deg,#fbfcff 0%,#dfe3ec 45%,#b9bfcc 100%)}
+.sp-card-synchro .sp-card-name em{background:#5e6676}
+.sp-card-synchro .sp-card-art{background:radial-gradient(circle at 50% 45%,#ffffff 0%,#bfe8ff 35%,#3aa3e0 75%,#0d4a7c 100%)}
+.sp-after-synchro{box-shadow:0 0 0 2px rgba(220,255,235,.95),0 0 18px 2px rgba(110,240,160,.7),inset 0 0 14px rgba(160,255,200,.6)}
+/* xyz — black */
+.sp-card-xyz{background:radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 60%,#fff,transparent),radial-gradient(1px 1px at 40% 85%,#ffe9a8,transparent),linear-gradient(160deg,#3a3a44 0%,#1d1d24 50%,#0d0d12 100%);box-shadow:0 0 0 1.5px #e6c97a,0 0 0 3px rgba(0,0,0,.85),0 10px 30px rgba(0,0,0,.5),0 0 22px rgba(255,214,110,.35)}
+.sp-card-xyz .sp-card-name{background:linear-gradient(180deg,#2b2b33,#18181e);box-shadow:inset 0 0 0 1px rgba(230,201,122,.6)}
+.sp-card-xyz .sp-card-name span{color:#f6e7b4}
+.sp-card-xyz .sp-card-name em{background:#8a6a1f}
+.sp-card-xyz .sp-card-art{background:radial-gradient(circle at 50% 45%,#fff3c4 0%,#d8a53a 30%,#4a2f6e 70%,#120c22 100%)}
+.sp-card-xyz .sp-card-text{background:linear-gradient(180deg,#eae6dc,#d6cfbf)}
+.sp-after-xyz{box-shadow:0 0 0 2px rgba(255,230,160,.95),0 0 18px 2px rgba(240,190,90,.7),inset 0 0 14px rgba(255,214,120,.5)}
+/* ritual — blue */
+.sp-card-ritual{background:linear-gradient(160deg,#9cc0f2 0%,#5f8fdc 45%,#3a63ad 100%)}
+.sp-card-ritual .sp-card-name em{background:#2f5aa3}
+.sp-card-ritual .sp-card-art{background:radial-gradient(circle at 50% 45%,#ffffff 0%,#ffd5f0 30%,#7d6ad8 70%,#22285e 100%)}
+.sp-after-ritual{box-shadow:0 0 0 2px rgba(220,235,255,.95),0 0 18px 2px rgba(140,180,255,.7),inset 0 0 14px rgba(255,190,240,.5)}
+/* link — blue + arrows */
+.sp-card-link{background:linear-gradient(160deg,#4f8fe0 0%,#2f6fbf 45%,#1b4a8f 100%)}
+.sp-card-link .sp-card-name em{background:#163f80}
+.sp-card-link .sp-card-art{background:radial-gradient(circle at 50% 45%,#ffffff 0%,#a5f2ff 30%,#2c64c8 70%,#0b1a45 100%)}
+.sp-arrows i{position:absolute;width:0;height:0;border:5px solid transparent;opacity:.85}
+.sp-arrows i.on{filter:drop-shadow(0 0 3px #ff4a3a)}
+.sp-arrows .a-t{left:63px;top:34px;border-bottom:6px solid #5d6577;border-top:0}.sp-arrows .a-t.on{border-bottom-color:#ff3b30}
+.sp-arrows .a-b{left:63px;top:126px;border-top:6px solid #5d6577;border-bottom:0}.sp-arrows .a-b.on{border-top-color:#ff3b30}
+.sp-arrows .a-l{left:5px;top:76px;border-right:6px solid #5d6577;border-left:0}.sp-arrows .a-l.on{border-right-color:#ff3b30}
+.sp-arrows .a-r{left:125px;top:76px;border-left:6px solid #5d6577;border-right:0}.sp-arrows .a-r.on{border-left-color:#ff3b30}
+.sp-arrows .a-tl{left:6px;top:34px;border-top:6px solid #5d6577;border-right:0;border-left:6px solid #5d6577;border-bottom:0;transform:rotate(0)}
+.sp-arrows .a-tr{left:120px;top:34px;border-top:6px solid #5d6577;border-left:0;border-right:6px solid #5d6577;border-bottom:0}
+.sp-arrows .a-bl{left:6px;top:122px;border-bottom:6px solid #5d6577;border-right:0;border-left:6px solid #5d6577;border-top:0}
+.sp-arrows .a-br{left:120px;top:122px;border-bottom:6px solid #5d6577;border-left:0;border-right:6px solid #5d6577;border-top:0}
+.sp-arrows .a-tl.on{border-top-color:#ff3b30;border-left-color:#ff3b30}.sp-arrows .a-tr.on{border-top-color:#ff3b30;border-right-color:#ff3b30}
+.sp-arrows .a-bl.on{border-bottom-color:#ff3b30;border-left-color:#ff3b30}.sp-arrows .a-br.on{border-bottom-color:#ff3b30;border-right-color:#ff3b30}
+.sp-after-link{box-shadow:0 0 0 2px rgba(200,240,255,.95),0 0 18px 2px rgba(90,170,255,.7),inset 0 0 14px rgba(140,210,255,.5)}
+/* normal — yellow */
+.sp-card-normal{background:linear-gradient(160deg,#f0d17a 0%,#d8b14e 45%,#ae8530 100%)}
+.sp-card-normal .sp-card-name em{background:#8b6a1e}
+.sp-card-normal .sp-card-art{background:radial-gradient(circle at 50% 45%,#ffffff 0%,#d7e6ff 35%,#6f7fd8 75%,#1e2160 100%)}
+.sp-after-normal{box-shadow:0 0 0 2px rgba(255,240,200,.95),0 0 18px 2px rgba(150,140,255,.65),inset 0 0 14px rgba(170,170,255,.5)}
+/* effect — orange (tribute / advance summon) */
+.sp-card-effect{background:linear-gradient(160deg,#eaa066 0%,#cf7a3b 45%,#9c4f1d 100%)}
+.sp-card-effect .sp-card-name em{background:#8e4313}
+.sp-card-effect .sp-card-art{background:radial-gradient(circle at 50% 45%,#ffffff 0%,#ffe9b8 30%,#d07a3c 70%,#3b1606 100%)}
+.sp-after-effect{box-shadow:0 0 0 2px rgba(255,240,210,.95),0 0 18px 2px rgba(255,200,110,.7),inset 0 0 14px rgba(255,220,150,.5)}
